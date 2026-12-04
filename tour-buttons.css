@@ -45,15 +45,15 @@
   --expanded: 0;
   --expand-duration: 320ms;
   --expand-easing: cubic-bezier(.3, 0, .2, 1);
-  width: calc(80px + 153px * var(--expanded));
+  width: calc(80px + 158px * var(--expanded));
   background: #fff;
   box-shadow: 0 4px 20px #00000024;
   transition: width var(--expand-duration) var(--expand-easing);
 }
 
-.tour-button--expand .tour-button__default {
-  top: -42.6667px;
-  left: -46.6667px;
+.tour-button__icon-default {
+  position: absolute;
+  inset: 0;
   opacity: calc(1 - var(--expanded));
   transition: opacity var(--expand-duration) var(--expand-easing);
 }
@@ -81,14 +81,14 @@
 
 .tour-button__icon {
   position: absolute;
-  width: 26.6667px;
-  height: 26.6667px;
+  width: 32px;
+  height: 32px;
   overflow: hidden;
   pointer-events: none;
-  right: calc(26.667px - 2.667px * var(--expanded));
+  right: 24px;
   top: 50%;
   transform: translateY(-50%);
-  transition: right var(--expand-duration) var(--expand-easing);
+  
 }
 
 .tour-button__icon-hover {
