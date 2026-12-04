@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Кнопки тура по порталу ФСК</title>
-  <link rel="stylesheet" href="tour-buttons.css">
+  <link rel="stylesheet" href="tour-buttons-info.css">
   <style>
     html { background: #F5F5F5; }
     body { margin: 0; color: #1f1f1f; font-family: "Golos Text", sans-serif; }
@@ -62,8 +62,10 @@
       <section class="card" aria-label="Компактная">
         <div class="example">
           <button class="tour-button tour-button--compact" type="button" aria-label="Тур по порталу">
-            <img class="tour-button__default" src="default.svg" alt="">
-            <img class="tour-button__hover" src="compact.svg" alt="">
+            <span class="tour-button__icon" aria-hidden="true">
+              <img class="tour-button__icon-hover" src="info-hover.svg" alt="">
+              <img class="tour-button__icon-default" src="info-default.svg" alt="">
+            </span>
             <span class="tour-tooltip" aria-hidden="true">
               <span class="tour-tooltip__label">Тур по порталу</span>
               <img src="tooltip-tail.svg" width="12" height="5" alt="">
