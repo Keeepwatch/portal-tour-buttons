@@ -1,0 +1,174 @@
+@font-face {
+  font-family: "Golos Text";
+  src: url("golos-text.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+.tour-button {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: top;
+  width: 80px;
+  height: 80px;
+  padding: 0;
+  border: 0;
+  border-radius: 100px;
+  background: transparent;
+  color: #1f1f1f;
+  font: 500 20px/24px "Golos Text", sans-serif;
+  cursor: pointer;
+}
+
+.tour-button:focus-visible {
+  outline: 2px solid #e25e26;
+  outline-offset: 4px;
+}
+
+.tour-button__default {
+  position: absolute;
+  top: -16px;
+  left: -20px;
+  display: block;
+  max-width: none;
+  pointer-events: none;
+}
+
+.tour-button__hover {
+  display: none;
+  pointer-events: none;
+}
+
+.tour-button--expand {
+  --expanded: 0;
+  --expand-duration: 320ms;
+  --expand-easing: cubic-bezier(.3, 0, .2, 1);
+  width: calc(80px + 153px * var(--expanded));
+  background: #fff;
+  box-shadow: 0 4px 20px #00000024;
+  transition: width var(--expand-duration) var(--expand-easing);
+}
+
+.tour-button--expand .tour-button__default {
+  top: -42.6667px;
+  left: -46.6667px;
+  opacity: calc(1 - var(--expanded));
+  transition: opacity var(--expand-duration) var(--expand-easing);
+}
+
+.tour-button--expand .tour-button__hover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-inline: 24px;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: var(--expanded);
+  clip-path: inset(0 0 0 0 round 100px);
+  transition: opacity var(--expand-duration) var(--expand-easing);
+}
+
+.tour-button__label {
+  display: block;
+  transform: translateX(calc(-22px * (1 - var(--expanded))));
+  clip-path: inset(0 calc(100% * (1 - var(--expanded))) 0 0);
+  transition: transform var(--expand-duration) var(--expand-easing),
+    clip-path var(--expand-duration) var(--expand-easing);
+}
+
+.tour-button__icon {
+  position: absolute;
+  width: 26.6667px;
+  height: 26.6667px;
+  overflow: hidden;
+  pointer-events: none;
+  right: calc(26.667px - 2.667px * var(--expanded));
+  top: 50%;
+  transform: translateY(-50%);
+  transition: right var(--expand-duration) var(--expand-easing);
+}
+
+.tour-button__icon-hover {
+  display: block;
+  max-width: none;
+  opacity: var(--expanded);
+  transition: opacity var(--expand-duration) var(--expand-easing);
+}
+
+.tour-button--compact .tour-button__hover {
+  position: absolute;
+  inset: 0;
+}
+
+.tour-button--compact:is(:focus-visible, :active) {
+  box-shadow: 0 4px 20px #00000024;
+}
+
+.tour-button--compact:is(:focus-visible, :active) .tour-button__default {
+  visibility: hidden;
+}
+
+.tour-button--compact:is(:focus-visible, :active) .tour-button__hover {
+  display: block;
+}
+
+.tour-button--expand:is(:focus-visible, :active) {
+  --expanded: 1;
+}
+
+@media (hover: hover) {
+  .tour-button--compact:hover { box-shadow: 0 4px 20px #00000024; }
+  .tour-button--compact:hover .tour-button__default { visibility: hidden; }
+  .tour-button--compact:hover .tour-button__hover { display: block; }
+  .tour-button--expand:hover {
+    --expanded: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-button--expand { --expand-duration: 0ms; }
+}
+
+@font-face {
+  font-family: "TT Fors Trial";
+  src: local("TT Fors Trial Variable"), local("TT Fors Trial Variable Regular");
+  font-weight: 400;
+}
+
+.tour-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 4px);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: max-content;
+  transform: translateX(-50%);
+  visibility: hidden;
+  pointer-events: none;
+  color: #fff;
+  font: 400 14px/16px "TT Fors Trial", "Golos Text", sans-serif;
+}
+
+.tour-tooltip__label {
+  padding: 12px;
+  border-radius: 12px;
+  background: #414141;
+}
+
+.tour-tooltip img {
+  display: block;
+  margin-top: -1px;
+  height: auto;
+}
+
+.tour-button--compact:focus-visible .tour-tooltip { visibility: visible; }
+
+@media (hover: hover) {
+  .tour-button--compact:hover .tour-tooltip { visibility: visible; }
+}
+

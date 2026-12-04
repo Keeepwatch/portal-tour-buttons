@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кнопки тура по порталу ФСК</title>
+  <link rel="stylesheet" href="tour-buttons.css">
+  <style>
+    html { background: #F5F5F5; }
+    body { margin: 0; color: #1f1f1f; font-family: "Golos Text", sans-serif; }
+    main { box-sizing: border-box; max-width: 760px; margin: auto; padding: 48px 24px; }
+    h1 { margin: 0 0 32px; font-size: 26px; font-weight: 500; }
+    .examples {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 20px;
+    }
+    .card {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      min-height: 220px;
+      border: 1px solid #e6e6e6;
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 4px 16px rgb(0 0 0 / 3%);
+    }
+    .card h2 {
+      margin: 0;
+      padding: 0 16px 22px;
+      color: #8C8C8C;
+      font-size: 16px;
+      font-weight: 500;
+      text-align: center;
+    }
+    .example {
+      display: grid;
+      place-items: center;
+      min-height: 150px;
+      padding: 16px 0;
+    }
+    #status { min-height: 1.5em; margin: 28px 0 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Кнопки тура по порталу</h1>
+    <div class="examples">
+      <section class="card" aria-label="С подписью при наведении">
+        <div class="example">
+          <button class="tour-button tour-button--expand" type="button" aria-label="Тур по порталу">
+            <span class="tour-button__hover" aria-hidden="true">
+              <span class="tour-button__label">Тур по порталу</span>
+            </span>
+            <span class="tour-button__icon" aria-hidden="true">
+              <img class="tour-button__icon-hover" src="expanded.svg" alt="">
+              <img class="tour-button__default" src="default.svg" alt="">
+            </span>
+          </button>
+        </div>
+        <h2>С подписью при наведении</h2>
+      </section>
+      <section class="card" aria-label="Компактная">
+        <div class="example">
+          <button class="tour-button tour-button--compact" type="button" aria-label="Тур по порталу">
+            <img class="tour-button__default" src="default.svg" alt="">
+            <img class="tour-button__hover" src="compact.svg" alt="">
+            <span class="tour-tooltip" aria-hidden="true">
+              <span class="tour-tooltip__label">Тур по порталу</span>
+              <img src="tooltip-tail.svg" width="12" height="5" alt="">
+            </span>
+          </button>
+        </div>
+        <h2>Компактная</h2>
+      </section>
+    </div>
+    <p id="status" role="status"></p>
+  </main>
+  <script>
+    const status = document.querySelector("#status");
+    document.querySelectorAll(".tour-button").forEach((button, index) => {
+      button.addEventListener("click", () => {
+        status.textContent = `Вариант ${index + 1} · Нажатие зарегистрировано`;
+      });
+    });
+  </script>
+</body>
+</html>
